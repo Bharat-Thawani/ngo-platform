@@ -1,0 +1,279 @@
+/* ============================================
+   DonateConnect — Global Custom Styles
+   Bootstrap is loaded first; these override it
+   ============================================ */
+
+:root {
+  --primary: #3B6D11;
+  --primary-light: #EAF3DE;
+  --primary-dark: #27500A;
+  --accent: #1D9E75;
+  --accent-dark: #0F6E56;
+  --amber: #BA7517;
+  --red: #E24B4A;
+  --text: #2C2C2A;
+  --text-muted: #5F5E5A;
+  --bg: #FAFAF8;
+  --surface: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --green-50: #EAF3DE;
+  --green-100: #C0DD97;
+  --green-800: #27500A;
+  --teal-50: #E1F5EE;
+  --teal-800: #085041;
+  --amber-50: #FAEEDA;
+  --blue-50: #E6F1FB;
+  --blue-800: #0C447C;
+  --red-50: #FCEBEB;
+  --red-600: #A32D2D;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* ── Bootstrap Overrides ── */
+.btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.btn-primary:hover { background-color: var(--primary-dark) !important; border-color: var(--primary-dark) !important; }
+
+.btn-outline-primary {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+.btn-outline-primary:hover { background-color: var(--primary-light) !important; color: var(--primary) !important; }
+
+.btn-success {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+.btn-success:hover { background-color: var(--accent-dark) !important; }
+
+.text-primary { color: var(--primary) !important; }
+.text-success { color: var(--accent) !important; }
+.bg-primary { background-color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+
+/* ── Hero Buttons ── */
+.btn-hero-outline {
+  background: transparent !important;
+  color: white !important;
+  border: 2px solid white !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-hero-outline:hover {
+  background: white !important;
+  color: var(--primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* ── Form Controls ── */
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(29, 158, 117, 0.2);
+}
+
+/* ── Cards ── */
+.card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ── Navbar ── */
+.navbar-brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.navbar-brand-text span { color: var(--accent); }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: var(--primary);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: white;
+}
+
+/* ── Hero ── */
+.hero-section {
+  background: linear-gradient(135deg, #27500A 0%, #3B6D11 40%, #0F6E56 100%);
+  color: white;
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content { position: relative; }
+.hero-section h1 { font-size: 3rem; line-height: 1.2; }
+@media (max-width: 576px) { .hero-section h1 { font-size: 2rem; } }
+
+/* ── Stats Bar ── */
+.stats-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Section ── */
+.section-title { font-size: 2rem; }
+.section-sub { color: var(--text-muted); }
+
+/* ── NGO Card ── */
+.ngo-card-header {
+  height: 80px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  border-radius: 12px 12px 0 0;
+}
+
+/* ── Tags ── */
+.tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  display: inline-block;
+  margin: 2px;
+}
+.tag-green { background: var(--green-50); color: var(--green-800); }
+.tag-teal { background: var(--teal-50); color: var(--teal-800); }
+.tag-blue { background: var(--blue-50); color: var(--blue-800); }
+
+/* ── Status Badges ── */
+.badge-approved { background: var(--green-50); color: var(--green-800); border-radius: 99px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 500; }
+.badge-pending  { background: var(--amber-50); color: var(--amber); border-radius: 99px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 500; }
+.badge-rejected { background: var(--red-50); color: var(--red-600); border-radius: 99px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 500; }
+.badge-completed { background: var(--teal-50); color: var(--teal-800); border-radius: 99px; padding: 0.2rem 0.65rem; font-size: 0.75rem; font-weight: 500; }
+
+/* ── Dashboard Sidebar ── */
+.sidebar {
+  min-height: calc(100vh - 56px);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  width: 220px;
+  flex-shrink: 0;
+}
+.sidebar-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.6rem 0.75rem; border-radius: 8px;
+  font-size: 0.875rem; font-weight: 500; cursor: pointer;
+  color: var(--text-muted); transition: all 0.15s;
+  text-decoration: none;
+}
+.sidebar-item:hover, .sidebar-item.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+.sidebar-item.active { font-weight: 600; }
+.sidebar-label {
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--text-muted); padding: 0.75rem 0.75rem 0.4rem;
+}
+
+/* ── Metric Card ── */
+.metric-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700;
+}
+.metric-value.green { color: var(--primary); }
+.metric-value.teal  { color: var(--accent); }
+.metric-value.amber { color: var(--amber); }
+.metric-value.red   { color: var(--red); }
+
+/* ── Step ── */
+.step-num {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--primary); color: white;
+  font-size: 1.25rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+/* ── CTA Strip ── */
+.cta-strip {
+  background: linear-gradient(135deg, #0F6E56, #3B6D11);
+  color: white;
+}
+.strip-bg {
+  background: var(--primary-light);
+}
+
+/* ── Footer ── */
+footer.site-footer {
+  background: #1a2e0a;
+  color: rgba(255,255,255,0.8);
+}
+footer.site-footer a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+footer.site-footer a:hover { color: var(--green-100); }
+
+/* ── Avatar ── */
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; font-weight: 600;
+}
+
+/* ── Notification dot ── */
+.notif-dot {
+  width: 8px; height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* ── Table ── */
+.table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ── Dashboard Layout ── */
+.dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - 64px);
+}
+.main-content {
+  flex-grow: 1;
+  background: var(--bg);
+  overflow-y: auto;
+}
