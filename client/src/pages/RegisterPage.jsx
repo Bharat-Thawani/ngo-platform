@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Container, Form, Button, Alert, Row, Col } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { LOCATIONS } from '../utils/locations';
 
 export default function RegisterPage() {
   const { registerDonor } = useAuth();
@@ -19,7 +20,14 @@ export default function RegisterPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    if (name === 'state') {
+      setForm({ ...form, state: value, city: '' });
+    } else {
+      setForm({ ...form, [name]: value });
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -76,14 +84,24 @@ export default function RegisterPage() {
             <Row>
               <Col md={6}>
                 <Form.Group className="mb-3">
-                  <Form.Label className="text-muted fw-semibold" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>City</Form.Label>
-                  <Form.Control type="text" name="city" placeholder="Mumbai" value={form.city} onChange={handleChange} />
+                  <Form.Label className="text-muted fw-semibold" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>State</Form.Label>
+                  <Form.Select name="state" value={form.state} onChange={handleChange} required>
+                    <option value="">Select State</option>
+                    {Object.keys(LOCATIONS).map(s => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </Form.Select>
                 </Form.Group>
               </Col>
               <Col md={6}>
                 <Form.Group className="mb-3">
-                  <Form.Label className="text-muted fw-semibold" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>State</Form.Label>
-                  <Form.Control type="text" name="state" placeholder="Maharashtra" value={form.state} onChange={handleChange} />
+                  <Form.Label className="text-muted fw-semibold" style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>City</Form.Label>
+                  <Form.Select name="city" value={form.city} onChange={handleChange} required disabled={!form.state}>
+                    <option value="">Select City</option>
+                    {form.state && LOCATIONS[form.state].map(c => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </Form.Select>
                 </Form.Group>
               </Col>
             </Row>

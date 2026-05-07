@@ -52,8 +52,13 @@ export const AuthProvider = ({ children }) => {
     return data.user;
   };
 
+  const forgotPassword = async (email, role) => {
+    const { data } = await axios.post('/api/auth/forgot-password', { email, role });
+    return data;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, registerDonor, logout }}>
+    <AuthContext.Provider value={{ user, token, loading, login, registerDonor, forgotPassword, logout }}>
       {children}
     </AuthContext.Provider>
   );

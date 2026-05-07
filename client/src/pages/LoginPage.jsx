@@ -65,16 +65,29 @@ export default function LoginPage() {
               <Form.Control type="password" placeholder="Your password" value={pass} onChange={e => setPass(e.target.value)} required />
             </Form.Group>
             <div className="text-end mb-3">
-              <a href="#forgot" style={{ fontSize: '0.85rem', color: 'var(--primary)' }}>Forgot password?</a>
+              <Link 
+                to={`/forgot-password?role=${role}`} 
+                style={{ fontSize: '0.85rem', color: 'var(--primary)', textDecoration: 'none' }}
+              >
+                Forgot password?
+              </Link>
             </div>
             <Button type="submit" variant="primary" className="w-100 py-2" disabled={loading}>
               {loading ? 'Signing in...' : 'Sign In'}
             </Button>
           </Form>
 
-          <p className="text-center text-muted mt-3 mb-3" style={{ fontSize: '0.875rem' }}>
-            Don't have an account? <Link to="/register" style={{ color: 'var(--primary)', fontWeight: 500 }}>Sign Up</Link>
-          </p>
+          {role !== 'admin' && (
+            <p className="text-center text-muted mt-3 mb-3" style={{ fontSize: '0.875rem' }}>
+              Don't have an account?{' '}
+              <Link 
+                to={role === 'ngo' ? '/register-ngo' : '/register'} 
+                style={{ color: 'var(--primary)', fontWeight: 500 }}
+              >
+                Sign Up as {role === 'ngo' ? 'NGO' : 'Donor'}
+              </Link>
+            </p>
+          )}
 
           <div className="rounded p-3" style={{ background: 'var(--primary-light)', fontSize: '0.8rem', color: 'var(--green-800)' }}>
             <strong>Demo credentials:</strong><br />

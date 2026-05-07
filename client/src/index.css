@@ -277,3 +277,28 @@ footer.site-footer a:hover { color: var(--green-100); }
   background: var(--bg);
   overflow-y: auto;
 }
+
+/* ── Social Icons ── */
+.social-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: var(--text-muted);
+}
+
+.social-icon-circle:hover {
+  transform: translateY(-4px) scale(1.1);
+  background: var(--primary);
+  color: white !important;
+  border-color: var(--primary);
+  box-shadow: 0 8px 20px rgba(59, 109, 17, 0.25);
+}

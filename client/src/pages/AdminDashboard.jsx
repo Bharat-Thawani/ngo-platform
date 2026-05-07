@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Row, Col, Table, Card, Button, Spinner } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import StatusBadge from '../components/StatusBadge';
 
 export default function AdminDashboard() {
   const { logout } = useAuth();
+  const navigate = useNavigate();
   const [ngos, setNgos] = useState([]);
   const [donations, setDonations] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -179,7 +181,7 @@ export default function AdminDashboard() {
                       <td>{n.city}</td>
                       <td>{n.acceptedTypes?.map(t => <span key={t} className="tag tag-teal">{t}</span>)}</td>
                       <td><StatusBadge status={n.status} /></td>
-                      <td><Button variant="outline-primary" size="sm">View</Button></td>
+                      <td><Button variant="outline-primary" size="sm" onClick={() => navigate(`/ngos/${n._id}`)}>View</Button></td>
                     </tr>
                   ))}
                 </tbody>

@@ -99,6 +99,56 @@ exports.login = async (req, res) => {
   }
 };
 
+// @desc    Forgot password request
+// @route   POST /api/auth/forgot-password
+// @access  Public
+exports.forgotPassword = async (req, res) => {
+  try {
+    const { email, role } = req.body;
+
+    let account = null;
+    if (role === 'ngo') {
+      account = await NGO.findOne({ email });
+    } else {
+      account = await User.findOne({ email });
+    }
+
+    // Standard response regardless of whether email exists for security
+    // In a real app, you would send an email here.
+    res.json({ 
+      success: true, 
+      message: 'If an account with that email exists, you will receive a reset link shortly.' 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Forgot password request
+// @route   POST /api/auth/forgot-password
+// @access  Public
+exports.forgotPassword = async (req, res) => {
+  try {
+    const { email, role } = req.body;
+
+    let account = null;
+    if (role === 'ngo') {
+      account = await NGO.findOne({ email });
+    } else {
+      account = await User.findOne({ email });
+    }
+
+    // Standard response regardless of whether email exists for security
+    // In a real app, you would send an email here.
+    res.json({ 
+      success: true, 
+      message: 'If an account with that email exists, you will receive a reset link shortly.' 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 // @desc    Get current logged-in user
 // @route   GET /api/auth/me
 // @access  Private

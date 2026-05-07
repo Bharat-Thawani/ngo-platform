@@ -18,6 +18,7 @@ import NGODashboard from './pages/NGODashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import ForgotPasswordPage from './pages/ForgotPasswordPage';
 
 // Protected route wrapper
 const PrivateRoute = ({ children, roles }) => {
@@ -46,6 +47,7 @@ function AppRoutes() {
       <Route path="/ngos" element={<Layout><NGOListPage /></Layout>} />
       <Route path="/ngos/:id" element={<Layout><NGODetailPage /></Layout>} />
       <Route path="/login" element={<Layout showFooter={false}><LoginPage /></Layout>} />
+      <Route path="/forgot-password" element={<Layout showFooter={false}><ForgotPasswordPage /></Layout>} />
       <Route path="/register" element={<Layout showFooter={false}><RegisterPage /></Layout>} />
       <Route path="/register-ngo" element={<Layout showFooter={false}><NGORegisterPage /></Layout>} />
 
